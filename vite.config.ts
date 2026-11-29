@@ -12,12 +12,7 @@ export default defineConfig({
     tanstackStart({
       server: { entry: "server" },
     }),
-    nitro(), // این پلاگین برای انتشار روی Vercel، Netlify یا سرور شخصی ضروری است
+    nitro(),
     viteReact(),
   ],
-  // تنظیمات زیر برای زمانی است که می‌خواهید بیلد بگیرید
-  build: {
-    // این بخش به Vite می‌گوید که خروجی را در پوشه .output قرار دهد (مربوط به Nitro)
-    outDir: ".output/public", 
-  },
 });

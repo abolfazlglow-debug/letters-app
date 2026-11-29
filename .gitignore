@@ -35,9 +35,3 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-node_modules/
-.env
-.env.*
-!.env.example
-.output/
-dist/
