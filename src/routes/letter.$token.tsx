@@ -87,7 +87,7 @@ function LetterPage() {
           <Download /> دانلود نامه
         </Button>
         <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
-          با عشق <Heart className="h-4 w-4 text-primary" />
+          (با عشق مدرسه فرهنگ و ادب(توسعه و راه اندازی:آقای ابوالفضل مرادی <Heart className="h-4 w-4 text-primary" />
         </p>
       </div>
     </main>
