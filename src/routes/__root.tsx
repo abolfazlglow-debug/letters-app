@@ -8,7 +8,7 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { type ReactNode } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
@@ -116,11 +116,85 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+function BackgroundMusic() {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const playAudio = async () => {
+      try {
+        await audio.play();
+        setIsPlaying(true);
+      } catch {
+        setIsPlaying(false);
+      }
+    };
+
+    const startOnInteraction = () => {
+      void playAudio();
+    };
+
+    void playAudio();
+
+    document.addEventListener("pointerdown", startOnInteraction, {
+      once: true,
+    });
+
+    return () => {
+      document.removeEventListener("pointerdown", startOnInteraction);
+    };
+  }, []);
+
+  const toggleMusic = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (audio.paused) {
+      try {
+        await audio.play();
+        setIsPlaying(true);
+      } catch {
+        setIsPlaying(false);
+      }
+    } else {
+      audio.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  return (
+    <>
+      <audio
+        ref={audioRef}
+        src="https://vzztszyqzmgovgvwilza.supabase.co/storage/v1/object/public/music/aa%20(1).mp3"
+        loop
+        preload="auto"
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+      />
+
+      <button
+        type="button"
+        onClick={toggleMusic}
+        aria-label={isPlaying ? "خاموش کردن موسیقی" : "پخش موسیقی"}
+        className="fixed bottom-5 left-5 z-50 flex h-12 w-12 items-center justify-center rounded-full border border-border bg-background/90 text-xl shadow-lg backdrop-blur transition hover:scale-105"
+      >
+        {isPlaying ? "♫" : "♪"}
+      </button>
+    </>
+  );
+}
+</>
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
+      <BackgroundMusic />
       <div className="flex min-h-screen flex-col">
         <Outlet />
         <footer className="border-t border-border py-4 text-center text-sm text-muted-foreground">
