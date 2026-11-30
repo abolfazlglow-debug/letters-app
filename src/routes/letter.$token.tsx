@@ -86,9 +86,15 @@ function LetterPage() {
         <Button onClick={download} size="lg" className="mt-8 rounded-full px-8">
           <Download /> دانلود نامه
         </Button>
-        <p className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
-          با عشق مدرسه فرهنگ و ادب|توسعه و طراح :آقای ابوالفضل مرادی <Heart className="h-4 w-4 text-primary" />
-        </p>
+     <div className="mt-10 flex flex-col items-center gap-2 text-center">
+  <p className="text-sm font-medium text-muted-foreground">
+    با عشق، مدرسه فرهنگ و ادب
+  </p>
+  <p className="text-xs text-muted-foreground/70">
+    سازنده: ابوالفضل مرادی
+  </p>
+  <Heart className="mt-1 h-4 w-4 text-primary" />
+</div>
       </div>
     </main>
   );
